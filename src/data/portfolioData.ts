@@ -15,8 +15,8 @@ export const COMPANY_INFO = {
 
 export const FLAGSHIP_MVPS: Project[] = [
   {
-    id: 'dineflow-pos',
-    title: 'DineFlow POS (Hotel App)',
+    id: 'atithiflow-pos',
+    title: 'AtithiFlow POS (Hotel App)',
     tagline: 'QR Table Ordering & Restaurant Management App',
     category: 'Flagship MVP',
     status: 'Working MVP',

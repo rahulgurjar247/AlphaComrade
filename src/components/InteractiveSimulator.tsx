@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Terminal, Plus, Minus, Send, Utensils, Milk } from 'lucide-react'
 
 export const InteractiveSimulator = () => {
-  const [activeTab, setActiveTab] = useState<'dineflow' | 'dairy'>('dineflow')
+  const [activeTab, setActiveTab] = useState<'atithiflow' | 'dairy'>('atithiflow')
 
-  // DineFlow simulator state
+  // AtithiFlow simulator state
   const [cart, setCart] = useState<{ [key: string]: number }>({
     'panner-tika': 2,
     'pizza-hut': 1,
@@ -92,15 +92,15 @@ export const InteractiveSimulator = () => {
           {/* Selector */}
           <div className="mt-6 inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300">
             <button
-              onClick={() => setActiveTab('dineflow')}
+              onClick={() => setActiveTab('atithiflow')}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                activeTab === 'dineflow'
+                activeTab === 'atithiflow'
                   ? 'bg-white text-blue-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Utensils className="w-3.5 h-3.5" />
-              <span>DineFlow POS: Live Table Order & KOT</span>
+              <span>AtithiFlow POS: Live Table Order & KOT</span>
             </button>
             <button
               onClick={() => setActiveTab('dairy')}
@@ -117,7 +117,7 @@ export const InteractiveSimulator = () => {
         </div>
 
         {/* Simulator Box */}
-        {activeTab === 'dineflow' ? (
+        {activeTab === 'atithiflow' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl">
             
             {/* Left: Customer Menu & Table Cart */}

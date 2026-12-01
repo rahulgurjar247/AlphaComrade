@@ -45,7 +45,7 @@ export const Footer = () => {
             <ul className="space-y-2.5">
               <li>
                 <a href="#mvps" className="hover:text-blue-600 transition-colors flex items-center gap-1.5 font-medium">
-                  <span>DineFlow POS (Hotel App)</span>
+                  <span>AtithiFlow POS (Hotel App)</span>
                   <span className="px-1.5 py-0.2 rounded text-[9px] bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Live</span>
                 </a>
               </li>

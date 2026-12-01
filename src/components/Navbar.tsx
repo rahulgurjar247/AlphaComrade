@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, ArrowUpRight, Sparkles, Smartphone, Globe } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Sparkles, Smartphone, Globe, Code2 } from 'lucide-react'
 import { COMPANY_INFO } from '../data/portfolioData'
 
 interface NavbarProps {
@@ -21,8 +21,8 @@ export const Navbar = ({ onOpenContact }: NavbarProps) => {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled 
-        ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm py-3' 
-        : 'bg-transparent py-5'
+        ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-xs py-3' 
+        : 'bg-transparent py-4 sm:py-5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -31,7 +31,7 @@ export const Navbar = ({ onOpenContact }: NavbarProps) => {
           <a href="#" className="flex items-center gap-3 group">
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 p-[1.5px] transition-transform duration-300 group-hover:scale-105 shadow-md shadow-blue-500/20">
               <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
-                <span className="font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-lg tracking-tighter">
+                <span className="font-black text-transparent bg-clip-text bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 text-lg tracking-tighter">
                   AC
                 </span>
               </div>
@@ -42,52 +42,53 @@ export const Navbar = ({ onOpenContact }: NavbarProps) => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+                <span className="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
                   {COMPANY_INFO.name}
                 </span>
-                <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                   {COMPANY_INFO.domain}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 hidden sm:block tracking-wide">
-                Product & Venture Studio
+              <p className="text-[11px] text-slate-500 tracking-wide">
+                By {COMPANY_INFO.founder}
               </p>
             </div>
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2 bg-white/90 p-1.5 rounded-full border border-slate-200 shadow-sm backdrop-blur-md">
+          <nav className="hidden md:flex items-center gap-1 bg-white/90 p-1.5 rounded-full border border-slate-200 shadow-xs backdrop-blur-md">
             <a 
-              href="#mvps" 
-              className="px-4 py-1.5 text-xs lg:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all flex items-center gap-1.5"
+              href="#products" 
+              className="px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all flex items-center gap-1.5"
             >
               <Smartphone className="w-3.5 h-3.5 text-blue-600" />
-              Flagship MVPs
+              Flagship Products
             </a>
             <a 
               href="#deployments" 
-              className="px-4 py-1.5 text-xs lg:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all flex items-center gap-1.5"
+              className="px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all flex items-center gap-1.5"
             >
               <Globe className="w-3.5 h-3.5 text-indigo-600" />
               Deployments
             </a>
             <a 
-              href="#tech" 
-              className="px-4 py-1.5 text-xs lg:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all"
+              href="#stack" 
+              className="px-4 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-all flex items-center gap-1.5"
             >
-              Tech Stack
+              <Code2 className="w-3.5 h-3.5 text-purple-600" />
+              Capabilities
             </a>
           </nav>
 
-          {/* Action CTAs */}
+          {/* Action CTA */}
           <div className="hidden sm:flex items-center gap-3">
             <a
               href="#contact"
               onClick={onOpenContact}
-              className="relative inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white hover:opacity-95 transition-all shadow-md shadow-blue-500/20 active:scale-95 gap-1.5"
+              className="relative inline-flex items-center justify-center px-4 py-2 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-all shadow-md shadow-blue-500/20 active:scale-95 gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-              <span>Build With Us</span>
+              <span>Let's Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -95,7 +96,7 @@ export const Navbar = ({ onOpenContact }: NavbarProps) => {
           {/* Mobile hamburger button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-900 shadow-sm"
+            className="md:hidden p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-slate-900 active:scale-95 transition shadow-xs"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -103,45 +104,44 @@ export const Navbar = ({ onOpenContact }: NavbarProps) => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (Touch-Optimized Light Theme) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-2xl border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-lg">
-          <div className="flex flex-col gap-1">
-            <a 
-              href="#mvps" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              <Smartphone className="w-4 h-4 text-blue-600" />
-              Flagship MVPs (DineFlow & DairyPulse)
-            </a>
-            <a 
-              href="#deployments" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              <Globe className="w-4 h-4 text-indigo-600" />
-              Client Deployments (Chasma Ghar, Vishvakarma)
-            </a>
-            <a 
-              href="#tech" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Tech Stack & Architecture
-            </a>
-          </div>
+        <div className="md:hidden mt-2 mx-4 p-4 rounded-2xl bg-white border border-slate-200 shadow-xl flex flex-col gap-2">
+          <a
+            href="#products"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-100 font-medium text-sm transition"
+          >
+            <Smartphone className="w-4 h-4 text-blue-600" />
+            <span>Flagship Products & MVPs</span>
+          </a>
+          <a
+            href="#deployments"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-100 font-medium text-sm transition"
+          >
+            <Globe className="w-4 h-4 text-indigo-600" />
+            <span>Live Deployments</span>
+          </a>
+          <a
+            href="#stack"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-100 font-medium text-sm transition"
+          >
+            <Code2 className="w-4 h-4 text-purple-600" />
+            <span>Tech Capabilities</span>
+          </a>
 
-          <div className="pt-2 border-t border-slate-200">
+          <div className="pt-2 border-t border-slate-100 mt-1">
             <a
               href="#contact"
               onClick={() => {
                 setMobileMenuOpen(false)
                 if (onOpenContact) onOpenContact()
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm shadow-md"
+              className="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 shadow-md shadow-blue-500/20"
             >
-              <span>Start a Project with Alpha Comrade</span>
+              <span>Direct Founder Contact</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
